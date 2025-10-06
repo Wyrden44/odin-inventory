@@ -1,8 +1,13 @@
-<ul>
+<table>
+    <caption>Genre List</caption>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+    </tr>
     <% categories.forEach((genre) => { %>
-        <li>
-            <p><%= genre.id %></p>
-            <p><%= genre.name %></p>
-        </li>
+        <tr>
+            <th scope="row"><%= genre.id %></td>
+            <td><%= genre.name %></td>
+        </tr>
     <% }) %>
-</ul>
+</table>

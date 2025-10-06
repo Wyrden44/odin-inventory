@@ -1,9 +1,15 @@
-<ul>
+<table>
+    <caption>Movie List</caption>
+    <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Release</th>
+    </tr>
     <% products.forEach((movie) => { %>
-        <li>
-            <p><%= movie.id %></p>
-            <p><%= movie.title %></p>
-            <p><%= movie.releaseYear %></p>
-        </li>
+        <tr>
+            <th scope="row"><%= movie.id %></td>
+            <td><%= movie.title %></td>
+            <td><%= movie.releaseYear %></td>
+        </tr>
     <% }) %>
-</ul>
+</table>
