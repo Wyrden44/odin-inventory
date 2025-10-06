@@ -12,7 +12,7 @@ exports.editCategory = async (req, res) => {
 }
 
 exports.newCategory = async (req, res) => {
-    res.render("index", {title: "Add new Movie", subsite: "newCategory", subargs: {}});
+    res.render("index", {title: "Add new Category", subsite: "newCategory", subargs: {}});
 }
 
 exports.postEditCategory = async (req, res) => {
