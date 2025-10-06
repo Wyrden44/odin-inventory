@@ -16,3 +16,9 @@ exports.postEditProduct = async (req, res) => {
     await db.updateProduct({id, title, releaseyear});
     res.redirect("/");
 }
+
+exports.deleteProduct = async (req, res) => {
+    const {productId} = req.params;
+    await db.deleteProduct(productId);
+    res.redirect("/");
+}
