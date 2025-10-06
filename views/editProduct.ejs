@@ -1,0 +1,9 @@
+<form action="" method="post">
+    <label for="id">Id:</label>
+    <input name="id" id="id" type="text" value="<%= product.id %>" readonly>
+    <label for="title">Title:</label>
+    <input name="title" id="title" type="text" value="<%= product.title %>" required>
+    <label for="releaseyear">Release:</label>
+    <input name="releaseyear" id="releaseyear" type="text" value="<%= product.releaseyear %>" required>
+    <button type="submit">Save Changes</button>
+</form>

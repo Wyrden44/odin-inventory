@@ -4,12 +4,14 @@
         <th>Id</th>
         <th>Title</th>
         <th>Release</th>
+        <th>Actions</th>
     </tr>
     <% products.forEach((movie) => { %>
         <tr>
-            <th scope="row"><%= movie.id %></td>
+            <th scope="row"><%= movie.id %></th>
             <td><%= movie.title %></td>
-            <td><%= movie.releaseYear %></td>
+            <td><%= movie.releaseyear %></td>
+            <td><a href="products/edit/<%= movie.id %>">Edit</a></td>
         </tr>
     <% }) %>
 </table>

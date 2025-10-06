@@ -5,6 +5,15 @@ async function getProducts() {
     return rows;
 }
 
+async function getProduct(id) {
+    const {rows} = await pool.query("SELECT * FROM movies WHERE id = $1", [id]);;
+    return rows[0];
+}
+
+async function updateProduct({id, title, releaseyear}) {
+    await pool.query("UPDATE movies SET title = $2, releaseyear = $3 WHERE id = $1", [id, title, releaseyear]);
+}
+
 async function getCategories() {
     const {rows} = await pool.query("SELECT * FROM genres");
     return rows;
@@ -13,4 +22,6 @@ async function getCategories() {
 module.exports = {
     getProducts,
     getCategories,
+    getProduct,
+    updateProduct,
 }
