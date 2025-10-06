@@ -14,6 +14,10 @@ async function updateProduct({id, title, releaseyear}) {
     await pool.query("UPDATE movies SET title = $2, releaseyear = $3 WHERE id = $1", [id, title, releaseyear]);
 }
 
+async function addProduct({title, releaseyear, genres}) {
+    await pool.query("INSERT INTO movies (title, releaseyear) VALUES ($1, $2)", [title, releaseyear])
+}
+
 async function deleteProduct(id) {
     await pool.query("DELETE FROM hasGenre WHERE movieId = $1", [id]);
     await pool.query("DELETE FROM movies WHERE id = $1", [id]);
@@ -30,4 +34,5 @@ module.exports = {
     getProduct,
     updateProduct,
     deleteProduct,
+    addProduct,
 }

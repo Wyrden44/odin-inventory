@@ -11,9 +11,19 @@ exports.editProduct = async (req, res) => {
     res.render("index", {title: `Edit Product #${productId}`, subsite: "editProduct", subargs: {product}});
 }
 
+exports.newProduct = async (req, res) => {
+    res.render("index", {title: "Add new Movie", subsite: "newProduct", subargs: {}});
+}
+
 exports.postEditProduct = async (req, res) => {
     const {id, title, releaseyear} = req.body;
     await db.updateProduct({id, title, releaseyear});
+    res.redirect("/");
+}
+
+exports.postNewProduct = async (req, res) => {
+    const {title, releaseyear, genres} = req.body;
+    await db.addProduct({title, releaseyear, genres});
     res.redirect("/");
 }
 
