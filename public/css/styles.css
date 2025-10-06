@@ -8,6 +8,11 @@
 
 body {
     font-family: "Lato", sans-serif;
+    --text: #e8f5f8;
+    --background: #040c10;
+    --primary: #3b9cbf;
+    --secondary: #1e1e62;
+    --accent: #462f98;
 }
 
 nav {
