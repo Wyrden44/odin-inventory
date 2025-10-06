@@ -1,22 +1,26 @@
 <table>
     <caption>Genre List</caption>
-    <tr>
-        <th>Id</th>
-        <th>Name</th>
-        <th>Actions</th>
-    </tr>
-    <% categories.forEach((genre) => { %>
-        <tr>
-            <th scope="row"><%= genre.id %></td>
-            <td><%= genre.name %></td>
-            <td>
-                <form action="categories/edit/<%= genre.id %>" method="GET">
-                    <button type="submit">Edit</button>
-                </form>
-                <form action="categories/delete/<%= genre.id %>" method="POST">
-                    <button type="submit">Delete</button>
-                </form>
-            </td>
+    <thead>
+        <tr id="head-row">
+            <th>Id</th>
+            <th>Name</th>
+            <th>Actions</th>
         </tr>
-    <% }) %>
+    </thead>
+    <tbody>
+        <% categories.forEach((genre) => { %>
+            <tr>
+                <th scope="row"><%= genre.id %></td>
+                <td><%= genre.name %></td>
+                <td class="actions">
+                    <form action="categories/edit/<%= genre.id %>" method="GET">
+                        <button type="submit">Edit</button>
+                    </form>
+                    <form action="categories/delete/<%= genre.id %>" method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
 </table>

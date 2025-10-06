@@ -1,32 +1,36 @@
 <table>
     <caption>Movie List</caption>
-    <tr>
-        <th>Id</th>
-        <th>Title</th>
-        <th>Release</th>
-        <th>Genres</th>
-        <th>Actions</th>
-    </tr>
-    <% products.forEach((movie) => { %>
-        <tr>
-            <th scope="row"><%= movie.id %></th>
-            <td><%= movie.title %></td>
-            <td><%= movie.releaseyear %></td>
-            <td>
-                <ul>
-                    <% movie.genres.forEach((genre) => { %>
-                        <li><%= genre %></li>
-                    <% }) %>
-                </ul>
-            </td>
-            <td>
-                <form action="products/edit/<%= movie.id %>" method="GET">
-                    <button type="submit">Edit</button>
-                </form>
-                <form action="products/delete/<%= movie.id %>" method="POST">
-                    <button type="submit">Delete</button>
-                </form>
-            </td>
+    <thead>
+        <tr id="head-row">
+            <th>Id</th>
+            <th>Title</th>
+            <th>Release</th>
+            <th>Genres</th>
+            <th>Actions</th>
         </tr>
-    <% }) %>
+    </thead>
+    <tbody>
+        <% products.forEach((movie) => { %>
+            <tr>
+                <th scope="row"><%= movie.id %></th>
+                <td><%= movie.title %></td>
+                <td><%= movie.releaseyear %></td>
+                <td>
+                    <ul>
+                        <% movie.genres.forEach((genre) => { %>
+                            <li><%= genre %></li>
+                        <% }) %>
+                    </ul>
+                </td>
+                <td class="actions">
+                    <form action="products/edit/<%= movie.id %>" method="GET">
+                        <button type="submit">Edit</button>
+                    </form>
+                    <form action="products/delete/<%= movie.id %>" method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
 </table>
