@@ -1,10 +1,10 @@
 # node-template
-## Odin - Project #{n}: {N}
+## Odin - Project #18: Inventory App
 
-Info
+This project utilizes Express and PostgreSQL. It is for practicing database creation and set up with the backend, queries, handling user submitted data and updating tables.
 
 ## General Info
-Date: 
+Date: 06.10.2025
 
 Finish: 
 
@@ -23,4 +23,4 @@ Advanced HTML and CSS: ✅ Complete
 
 React Course: ✅ Complete
 
-Node Course: p%
+Node Course: 53%
