@@ -28,6 +28,24 @@ async function getCategories() {
     return rows;
 }
 
+async function getCategory(id) {
+    const {rows} = await pool.query("SELECT * FROM genres WHERE id = $1", [id]);;
+    return rows[0];
+}
+
+async function updateCategory({id, name}) {
+    await pool.query("UPDATE genres SET name = $2 WHERE id = $1", [id, name]);
+}
+
+async function addCategory({name}) {
+    await pool.query("INSERT INTO genres (name) VALUES ($1)", [name])
+}
+
+async function deleteCategory(id) {
+    await pool.query("DELETE FROM hasGenre WHERE genreId = $1", [id]);
+    await pool.query("DELETE FROM genres WHERE id = $1", [id]);
+}
+
 module.exports = {
     getProducts,
     getCategories,
@@ -35,4 +53,8 @@ module.exports = {
     updateProduct,
     deleteProduct,
     addProduct,
+    getCategory,
+    updateCategory,
+    addCategory,
+    deleteCategory,
 }

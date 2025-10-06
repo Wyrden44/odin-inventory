@@ -3,11 +3,20 @@
     <tr>
         <th>Id</th>
         <th>Name</th>
+        <th>Actions</th>
     </tr>
     <% categories.forEach((genre) => { %>
         <tr>
             <th scope="row"><%= genre.id %></td>
             <td><%= genre.name %></td>
+            <td>
+                <form action="categories/edit/<%= genre.id %>" method="GET">
+                    <button type="submit">Edit</button>
+                </form>
+                <form action="categories/delete/<%= genre.id %>" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
         </tr>
     <% }) %>
 </table>
