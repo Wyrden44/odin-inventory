@@ -3,8 +3,10 @@
     <input type="text" name="title" id="title" required>
     <label for="releaseyear">Release Year:</label>
     <input type="text" name="releaseyear" id="releaseyear" required >
-    <select name="genre" id="genre" multiple>
-
-    </select>
+    <div class="select-genre">
+        <% genres.forEach(genre => { %>
+            <input type="checkbox" name="genres[]" id="genre" value="<%= genre.id %>"><%= genre.name %></input>
+        <% }) %>
+    </div>
     <button type="submit">Create</button>
 </form>

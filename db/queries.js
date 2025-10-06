@@ -1,21 +1,46 @@
 const pool = require("./pool");
 
 async function getProducts() {
-    const {rows} = await pool.query("SELECT * FROM movies");
+    const { rows } = await pool.query(`
+    SELECT 
+        movies.*, 
+        ARRAY_AGG(genres.name) AS genres
+    FROM movies
+    LEFT JOIN hasGenre ON movies.id = hasGenre.movieId
+    LEFT JOIN genres ON genres.id = hasGenre.genreId
+    GROUP BY movies.id
+    `);
     return rows;
 }
 
 async function getProduct(id) {
-    const {rows} = await pool.query("SELECT * FROM movies WHERE id = $1", [id]);;
+    const { rows } = await pool.query(`
+    SELECT 
+        movies.*, 
+        ARRAY_AGG(genres.name) AS genres
+    FROM movies
+    LEFT JOIN hasGenre ON movies.id = hasGenre.movieId
+    LEFT JOIN genres ON genres.id = hasGenre.genreId
+    WHERE movies.id = $1
+    GROUP BY movies.id
+    `, [id]);
     return rows[0];
 }
 
-async function updateProduct({id, title, releaseyear}) {
+async function updateProduct({id, title, releaseyear, genres}) {
     await pool.query("UPDATE movies SET title = $2, releaseyear = $3 WHERE id = $1", [id, title, releaseyear]);
+    await pool.query("DELETE FROM hasGenre WHERE movieId = $1", [id]);
+    for (let genreId of genres) {
+        await pool.query("INSERT INTO hasGenre (movieId, genreId) VALUES ($1, $2)", [id, genreId]);
+    }
 }
 
 async function addProduct({title, releaseyear, genres}) {
-    await pool.query("INSERT INTO movies (title, releaseyear) VALUES ($1, $2)", [title, releaseyear])
+    const {rows} = await pool.query("INSERT INTO movies (title, releaseyear) VALUES ($1, $2) RETURNING id", [title, releaseyear]);
+    const id = rows[0].id;
+    for (let genreId of genres) {
+        await pool.query("INSERT INTO hasGenre (movieId, genreId) VALUES ($1, $2)", [id, genreId]);
+    }
 }
 
 async function deleteProduct(id) {

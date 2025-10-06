@@ -5,5 +5,10 @@
     <input name="title" id="title" type="text" value="<%= product.title %>" required>
     <label for="releaseyear">Release:</label>
     <input name="releaseyear" id="releaseyear" type="text" value="<%= product.releaseyear %>" required>
+    <div class="select-genre">
+        <% genres.forEach(genre => { %>
+            <input type="checkbox" name="genres[]" id="genre" value="<%= genre.id %>" <%= product.genres.includes(genre.name) ? 'checked' : null %>><%= genre.name %></input>
+        <% }) %>
+    </div>
     <button type="submit">Save Changes</button>
 </form>
