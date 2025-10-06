@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    letter-spacing: 0.01rem;
+    word-spacing: 0.055rem;
+}
+
+body {
+    font-family: "Lato", sans-serif;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 20px;
+}
+
+nav .site-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+nav .links {
+    display: flex;
+    gap: 10px;
+}
+
+nav .links > a {
+    color: black;
+    text-decoration: none;
+}
+
+main {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    gap: 20px;
+}
+
+table {
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+td, th {
+    padding: 10px;
+}
+
+caption {
+  padding: 1em;
+  font-style: italic;
+  caption-side: bottom;
+  letter-spacing: 1px;
+}
