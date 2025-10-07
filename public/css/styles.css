@@ -55,6 +55,12 @@ table {
     table-layout: fixed;
     border-collapse: collapse;
     text-align: left;
+
+    --secondary-less-dim: #1e1e62cc;
+    --secondary-dim: #1e1e6255;
+
+    border-radius: 5px;
+    overflow: hidden;
 }
 
 td, th {
@@ -62,15 +68,35 @@ td, th {
 }
 
 tr:nth-child(even) {
-    background-color: var(--primary);
+    background-color: var(--secondary-less-dim);
 }
 
 tr:nth-child(odd) {
-    background-color: var(--secondary);
+    background-color: var(--secondary-dim);
 }
 
-tr:not(:last-child):nth-child(odd) {
+#head-row {
+    background-color: var(--accent);
+    border-bottom: 2px solid var(--text);
+}
+
+tr:not(:last-child) {
     border-bottom: 1px solid var(--text);
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.actions > form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.actions > form > button {
+    
 }
 
 caption {

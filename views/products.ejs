@@ -1,7 +1,7 @@
 <table>
     <caption>Movie List</caption>
     <thead>
-        <tr>
+        <tr id="head-row">
             <th>Id</th>
             <th>Title</th>
             <th>Release</th>
@@ -22,7 +22,7 @@
                         <% }) %>
                     </ul>
                 </td>
-                <td>
+                <td class="actions">
                     <form action="products/edit/<%= movie.id %>" method="GET">
                         <button type="submit">Edit</button>
                     </form>

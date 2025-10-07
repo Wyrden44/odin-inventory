@@ -1,7 +1,7 @@
 <table>
     <caption>Genre List</caption>
     <thead>
-        <tr>
+        <tr id="head-row">
             <th>Id</th>
             <th>Name</th>
             <th>Actions</th>
@@ -12,7 +12,7 @@
             <tr>
                 <th scope="row"><%= genre.id %></td>
                 <td><%= genre.name %></td>
-                <td>
+                <td class="actions">
                     <form action="categories/edit/<%= genre.id %>" method="GET">
                         <button type="submit">Edit</button>
                     </form>
