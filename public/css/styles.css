@@ -7,6 +7,14 @@
     color: var(--text);
 }
 
+ul, li {
+    list-style-type: none;
+}
+
+li {
+    margin: 2px 0;
+}
+
 body {
     font-family: "Lato", sans-serif;
     --text: #e8f5f8;
@@ -85,7 +93,10 @@ tr:not(:last-child) {
 }
 
 .actions {
+    height: 100%;
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 10px;
 }
 
@@ -95,8 +106,18 @@ tr:not(:last-child) {
     align-items: center;
 }
 
-.actions > form > button {
-    
+.actions button {
+    background: none;
+    border: 2px solid var(--accent);
+    border-radius: 5px;
+    padding: 5px 10px;
+
+    transition: background-color 0.25s ease-in;
+}
+
+.actions button:hover {
+    cursor: pointer;
+    background-color: var(--accent);
 }
 
 caption {
