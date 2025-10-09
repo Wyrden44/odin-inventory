@@ -16,14 +16,14 @@ CREATE TABLE IF NOT EXISTS movies (
 
 CREATE TABLE IF NOT EXISTS genres (
     id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-    name VARCHAR(255),
+    name VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS hasgenre (
     movieid INTEGER references movies(id),
     genreid INTEGER references movies(id)
 );
-`
+`;
 
 const SQL = `
 INSERT INTO genres (name)
