@@ -4,4 +4,5 @@
     <label for="name">Name:</label>
     <input name="name" id="name" type="text" value="<%= category.name %>" required>
     <button type="submit">Save Changes</button>
+    <%- include("errors", {errors: locals.errors}) %>
 </form>

@@ -1,0 +1,7 @@
+<% if (errors) {%>
+    <ul class="errors">
+        <% errors.forEach((error) => { %>
+            <li class="error"><%= error.msg  %></li>
+        <% }) %>
+    </ul>
+<% } %>
