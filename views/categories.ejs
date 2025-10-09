@@ -11,7 +11,7 @@
         <% categories.forEach((genre) => { %>
             <tr>
                 <th scope="row"><%= genre.id %></td>
-                <td><%= genre.name %></td>
+                <td class="category-name"><%= genre.name %></td>
                 <td class="actions">
                     <form action="categories/edit/<%= genre.id %>" method="GET">
                         <button type="submit">Edit</button>

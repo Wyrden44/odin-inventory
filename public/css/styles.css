@@ -77,6 +77,8 @@ main {
     flex-direction: column;
     min-height: 100vh;
     gap: 20px;
+
+    padding: 0 20px;
 }
 
 table {
@@ -191,11 +193,23 @@ label {
 }
 
 .select-genre {
+    margin: 10px 0;
+}
+
+.genre-selection {
+    overflow: hidden;
+    max-width: 100px;
+    text-overflow: ellipsis;
     display: flex;
-    flex-flow: row wrap;
     align-items: start;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.genre-selection label {
+    max-width: 80px;
+    text-overflow: ellipsis;
+    overflow: hidden;
 }
 
 .errors {
@@ -239,3 +253,48 @@ footer .visit img {
     margin-bottom: 10px;
 }
 
+/* Responsivity */
+@media (max-width: 850px) {
+    nav .site-name {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    table {
+        font-size: 0.9rem;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    nav .site-name {
+        display: none;
+    }
+
+    nav .links {
+        flex-flow: row wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .movie-title, .category-name {
+        overflow: hidden;
+        text-wrap: nowrap;
+        text-overflow: ellipsis;
+        max-width: 80px;
+    }
+
+    td, th {
+        padding: 10px 5px;
+    }
+
+    td:first-child, th:first-child {
+        padding-left: 10px;
+    }
+    td:last-child, th:last-child {
+        padding-right: 10px;
+    }
+}
