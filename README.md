@@ -3,12 +3,18 @@
 
 This project utilizes Express and PostgreSQL. It is for practicing database creation and set up with the backend, queries, handling user submitted data and updating tables.
 
+![Demo Image](./public/demo/demoImage1.png)
+*Displaying and manipulating data*
+
+![Demo Image](./public/demo/demoImage2.png)
+*Manipulating Data*
+
 ## General Info
 Date: 06.10.2025
 
-Finish: 
+Finish: 09.10.25
 
-Hours Worked: 
+Hours Worked: 9h
 
 ## Progress
 ### Progress on Foundations Course: 
