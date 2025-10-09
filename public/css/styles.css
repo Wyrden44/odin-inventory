@@ -198,6 +198,16 @@ label {
     margin-bottom: 10px;
 }
 
+.errors {
+    font-size: 0.85rem;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.error {
+    color: red;
+}
+
 footer {
     width: 100%;
     color: var(--text);
