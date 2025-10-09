@@ -229,3 +229,13 @@ footer .visit img {
     width: 25px;
     height: 25px;
 }
+
+.error-page {
+    text-align: center;
+}
+
+.error-page > * {
+    color: red;
+    margin-bottom: 10px;
+}
+
