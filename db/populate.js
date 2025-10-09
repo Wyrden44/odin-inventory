@@ -7,6 +7,24 @@ DELETE FROM genres;
 DELETE FROM movies;
 `;
 
+const CREATE = `
+CREATE TABLE IF NOT EXISTS movies (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    title VARCHAR(255),
+    releaseyear INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS genres (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    name VARCHAR(255),
+);
+
+CREATE TABLE IF NOT EXISTS hasgenre (
+    movieid INTEGER references movies(id),
+    genreid INTEGER references movies(id)
+);
+`
+
 const SQL = `
 INSERT INTO genres (name)
 VALUES
@@ -41,6 +59,7 @@ async function main() {
         connectionString: process.env.CONNECTION_STRING,
     });
     await client.connect();
+    await client.query(CREATE);
     await client.query(CLEAR);
     await client.query(SQL);
     const {rows} = await client.query(CHECK);
